@@ -1,0 +1,15 @@
+application:
+  actions: actions
+  runtimeManifest:
+    packages:
+      htx-cai-asset-compute:
+        license: Apache-2.0
+        actions:
+          worker:
+            function: actions/worker/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            limits:
+              concurrency: 10
+            annotations:
+              require-adobe-auth: true
